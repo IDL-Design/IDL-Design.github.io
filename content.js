@@ -22,7 +22,7 @@ window.SITE = {
 
   // Modulo "Scrivimi una mail": chiave (access key) di web3forms.com, arrivata via email
   // a Ilaria. Lascia "" per usare FormSubmit (che va attivato dal link nella sua email).
-  formKey:   "",
+  formKey:   "119efda4-d453-47eb-83ae-e012767e7d16",
 
   // Link al CV in PDF. Copia il PDF in assets/cv/ e scrivi qui il nome, es:
   // "assets/cv/CV_Ilaria_De_Luca_B_Poster.pdf". Lascia "" per nascondere il tasto.
