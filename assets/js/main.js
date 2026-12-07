@@ -31,6 +31,7 @@
       backTop: "Torna su", backTopLabel: "↑ Torna su", all: "Tutti", noPlates: "nessuna tavola", cover: "Copertina",
       caseWord: "Caso", plates: "tavole", platesShort: "tav.", openCase: "Apri il caso studio: ",
       emailMe: "Scrivimi una mail", downloadCv: "Scarica il CV (PDF)",
+      gmail: "Apri in Gmail", copyMail: "Copia l'indirizzo", copied: "Indirizzo copiato ✓",
       hudBrand: "IDL / Archivio", prevCase: "Caso precedente", nextCaseAria: "Caso successivo", closeCase: "Chiudi il caso studio", scene: "Scena",
       fContext: "Contesto", fSupervision: "Supervisione", fField: "Ambito", fPlates: "Tavole", deliverables: "Elaborati",
       concept: "Il concept", platesTitle: "Le tavole", nextCase: "Prossimo caso", inspect: "⤢ Ispeziona",
@@ -45,6 +46,7 @@
       backTop: "Back to top", backTopLabel: "↑ Back to top", all: "All", noPlates: "no plates", cover: "Cover",
       caseWord: "Case", plates: "plates", platesShort: "plates", openCase: "Open the case study: ",
       emailMe: "Email me", downloadCv: "Download my CV (PDF)",
+      gmail: "Open in Gmail", copyMail: "Copy address", copied: "Address copied ✓",
       hudBrand: "IDL / Archive", prevCase: "Previous case", nextCaseAria: "Next case", closeCase: "Close the case study", scene: "Scene",
       fContext: "Context", fSupervision: "Supervision", fField: "Field", fPlates: "Plates", deliverables: "Deliverables",
       concept: "The concept", platesTitle: "The plates", nextCase: "Next case", inspect: "⤢ Inspect",
@@ -271,9 +273,31 @@
   (S.social || []).forEach(function (s) { if (s.url) meta.push('<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + " ↗</a>"); });
   $("#contactMeta").innerHTML = meta.join("");
   var actions = [];
-  if (S.email) actions.push('<a class="btn btn--solid" href="mailto:' + esc(S.email) + '">' + esc(UI.emailMe) + "</a>");
+  /* mailto opens the visitor's mail app: on a PC that only uses webmail nothing happens,
+     so there are two fallbacks that always work: Gmail's compose window and copying the address */
+  if (S.email) {
+    actions.push('<a class="btn btn--solid" href="mailto:' + esc(S.email) + '">' + esc(UI.emailMe) + "</a>");
+    actions.push('<a class="btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=' + encodeURIComponent(S.email) + '" target="_blank" rel="noopener">' + esc(UI.gmail) + " ↗</a>");
+    actions.push('<button class="btn" type="button" id="copyMail">' + esc(UI.copyMail) + "</button>");
+  }
   if (S.cvFile) actions.push('<a class="btn" href="' + esc(S.cvFile) + '" target="_blank" rel="noopener">' + esc(UI.downloadCv) + "</a>");
   $("#contactActions").innerHTML = actions.join("");
+  var copyBtn = $("#copyMail");
+  if (copyBtn) copyBtn.addEventListener("click", function () {
+    var done = function () {
+      copyBtn.textContent = UI.copied;
+      setTimeout(function () { copyBtn.textContent = UI.copyMail; }, 2200);
+    };
+    var fallback = function () {
+      var t = document.createElement("textarea");
+      t.value = S.email; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      try { if (document.execCommand("copy")) done(); } catch (e) {}
+      document.body.removeChild(t);
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(S.email).then(done, fallback);
+    else fallback();
+  });
 
   /* ---- NAV: scroll, menu mobile, smooth scroll ------------------------- */
   var nav = $("#nav"), navLinks = $("#navLinks"), burger = $("#burger");

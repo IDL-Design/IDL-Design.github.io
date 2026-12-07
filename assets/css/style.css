@@ -250,6 +250,7 @@ html.is-locked,html.is-locked body{overflow:hidden}
   display:inline-flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:13px;
   padding:13px 22px;border-radius:999px;border:1px solid var(--line-strong);transition:all .25s var(--ease)
 }
+button.btn{background:transparent;color:inherit;cursor:pointer}
 .btn:hover{border-color:var(--accent);color:var(--accent)}
 .btn--solid{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .btn--solid:hover{background:transparent;color:var(--accent)}
