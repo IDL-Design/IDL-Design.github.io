@@ -35,7 +35,6 @@
       formTitle: "Scrivimi un messaggio", formName: "Nome", formEmail: "La tua email", formMsg: "Messaggio",
       formSend: "Invia il messaggio", formSending: "Invio in corso…", formOk: "Messaggio inviato. Grazie!",
       formErr: "Non è stato possibile inviare il messaggio. Puoi scrivermi direttamente a", formClose: "Chiudi",
-      formNote: "Nome ed email servono solo per risponderti. Il messaggio mi arriva via email tramite FormSubmit.",
       formSubject: "Nuovo messaggio dal portfolio",
       hudBrand: "IDL / Archivio", prevCase: "Caso precedente", nextCaseAria: "Caso successivo", closeCase: "Chiudi il caso studio", scene: "Scena",
       fContext: "Contesto", fSupervision: "Supervisione", fField: "Ambito", fPlates: "Tavole", deliverables: "Elaborati",
@@ -55,7 +54,6 @@
       formTitle: "Send me a message", formName: "Name", formEmail: "Your email", formMsg: "Message",
       formSend: "Send message", formSending: "Sending…", formOk: "Message sent. Thank you!",
       formErr: "The message could not be sent. You can write to me directly at", formClose: "Close",
-      formNote: "Your name and email are only used to reply to you. The message reaches me by email through FormSubmit.",
       formSubject: "New message from the portfolio",
       hudBrand: "IDL / Archive", prevCase: "Previous case", nextCaseAria: "Next case", closeCase: "Close the case study", scene: "Scene",
       fContext: "Context", fSupervision: "Supervision", fField: "Field", fPlates: "Plates", deliverables: "Deliverables",
@@ -325,7 +323,6 @@
         '<input type="text" name="_honey" tabindex="-1" autocomplete="off" class="mailform__hp" aria-hidden="true">' +
         '<button type="submit" class="btn btn--solid">' + esc(UI.formSend) + "</button>" +
         '<p class="mailform__status" role="status" aria-live="polite"></p>' +
-        '<p class="mailform__note">' + esc(UI.formNote) + "</p>" +
       "</form>";
     document.body.appendChild(dlg);
     var mf = dlg.querySelector("form"), fld = mf.elements, sendBtn = mf.querySelector('[type="submit"]');
@@ -341,13 +338,20 @@
       if (fld._honey.value) return;   // spam bots fill the hidden field
       sendBtn.disabled = true; sendBtn.textContent = UI.formSending;
       stat.className = "mailform__status"; stat.textContent = "";
-      fetch("https://formsubmit.co/ajax/" + S.email, {
+      var subject = UI.formSubject + ": " + fld.name.value;
+      // Web3Forms when content.js has its access key (formKey), FormSubmit otherwise.
+      // In both the visitor's "email" becomes the reply-to of the message Ilaria receives.
+      var req = S.formKey
+        ? { url: "https://api.web3forms.com/submit",
+            body: { access_key: S.formKey, name: fld.name.value, email: fld.email.value, message: fld.message.value,
+                    subject: subject, from_name: "Portfolio " + (S.name || "") } }
+        : { url: "https://formsubmit.co/ajax/" + S.email,
+            body: { name: fld.name.value, email: fld.email.value, message: fld.message.value,
+                    _subject: subject, _template: "table", _captcha: "false" } };
+      fetch(req.url, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({
-          name: fld.name.value, email: fld.email.value, message: fld.message.value,
-          _subject: UI.formSubject + ": " + fld.name.value, _template: "table", _captcha: "false"
-        })
+        body: JSON.stringify(req.body)
       }).then(function (r) { return r.json(); }).then(function (d) {
         if (String(d.success) !== "true") throw new Error(d.message || "error");
         stat.textContent = UI.formOk; stat.classList.add("ok"); mf.reset();
