@@ -31,7 +31,12 @@
       backTop: "Torna su", backTopLabel: "↑ Torna su", all: "Tutti", noPlates: "nessuna tavola", cover: "Copertina",
       caseWord: "Caso", plates: "tavole", platesShort: "tav.", openCase: "Apri il caso studio: ",
       emailMe: "Scrivimi una mail", downloadCv: "Scarica il CV (PDF)",
-      gmail: "Apri in Gmail", copyMail: "Copia l'indirizzo", copied: "Indirizzo copiato ✓",
+      copyMail: "Copia l'indirizzo", copied: "Indirizzo copiato ✓",
+      formTitle: "Scrivimi un messaggio", formName: "Nome", formEmail: "La tua email", formMsg: "Messaggio",
+      formSend: "Invia il messaggio", formSending: "Invio in corso…", formOk: "Messaggio inviato. Grazie!",
+      formErr: "Non è stato possibile inviare il messaggio. Puoi scrivermi direttamente a", formClose: "Chiudi",
+      formNote: "Nome ed email servono solo per risponderti. Il messaggio mi arriva via email tramite FormSubmit.",
+      formSubject: "Nuovo messaggio dal portfolio",
       hudBrand: "IDL / Archivio", prevCase: "Caso precedente", nextCaseAria: "Caso successivo", closeCase: "Chiudi il caso studio", scene: "Scena",
       fContext: "Contesto", fSupervision: "Supervisione", fField: "Ambito", fPlates: "Tavole", deliverables: "Elaborati",
       concept: "Il concept", platesTitle: "Le tavole", nextCase: "Prossimo caso", inspect: "⤢ Ispeziona",
@@ -46,7 +51,12 @@
       backTop: "Back to top", backTopLabel: "↑ Back to top", all: "All", noPlates: "no plates", cover: "Cover",
       caseWord: "Case", plates: "plates", platesShort: "plates", openCase: "Open the case study: ",
       emailMe: "Email me", downloadCv: "Download my CV (PDF)",
-      gmail: "Open in Gmail", copyMail: "Copy address", copied: "Address copied ✓",
+      copyMail: "Copy address", copied: "Address copied ✓",
+      formTitle: "Send me a message", formName: "Name", formEmail: "Your email", formMsg: "Message",
+      formSend: "Send message", formSending: "Sending…", formOk: "Message sent. Thank you!",
+      formErr: "The message could not be sent. You can write to me directly at", formClose: "Close",
+      formNote: "Your name and email are only used to reply to you. The message reaches me by email through FormSubmit.",
+      formSubject: "New message from the portfolio",
       hudBrand: "IDL / Archive", prevCase: "Previous case", nextCaseAria: "Next case", closeCase: "Close the case study", scene: "Scene",
       fContext: "Context", fSupervision: "Supervision", fField: "Field", fPlates: "Plates", deliverables: "Deliverables",
       concept: "The concept", platesTitle: "The plates", nextCase: "Next case", inspect: "⤢ Inspect",
@@ -273,11 +283,11 @@
   (S.social || []).forEach(function (s) { if (s.url) meta.push('<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + " ↗</a>"); });
   $("#contactMeta").innerHTML = meta.join("");
   var actions = [];
-  /* mailto opens the visitor's mail app: on a PC that only uses webmail nothing happens,
-     so there are two fallbacks that always work: Gmail's compose window and copying the address */
+  /* "Email me" opens a small form on the page instead of mailto: mailto needs a mail app
+     on the visitor's computer (with webmail only, nothing happens). The form sends the message
+     through FormSubmit (free, no backend: the first message asks Ilaria to confirm her address). */
   if (S.email) {
-    actions.push('<a class="btn btn--solid" href="mailto:' + esc(S.email) + '">' + esc(UI.emailMe) + "</a>");
-    actions.push('<a class="btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=' + encodeURIComponent(S.email) + '" target="_blank" rel="noopener">' + esc(UI.gmail) + " ↗</a>");
+    actions.push('<button class="btn btn--solid" type="button" id="openMailForm">' + esc(UI.emailMe) + "</button>");
     actions.push('<button class="btn" type="button" id="copyMail">' + esc(UI.copyMail) + "</button>");
   }
   if (S.cvFile) actions.push('<a class="btn" href="' + esc(S.cvFile) + '" target="_blank" rel="noopener">' + esc(UI.downloadCv) + "</a>");
@@ -298,6 +308,55 @@
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(S.email).then(done, fallback);
     else fallback();
   });
+
+  /* ---- Modulo "Scrivimi" ------------------------------------------------ */
+  var openForm = $("#openMailForm");
+  if (openForm) {
+    var dlg = document.createElement("dialog");
+    dlg.className = "mailform";
+    dlg.setAttribute("aria-labelledby", "mailFormTitle");
+    dlg.innerHTML =
+      '<form class="mailform__box">' +
+        '<button type="button" class="mailform__x" aria-label="' + esc(UI.formClose) + '">×</button>' +
+        '<h3 id="mailFormTitle">' + esc(UI.formTitle) + "</h3>" +
+        '<label>' + esc(UI.formName) + '<input name="name" required autocomplete="name" maxlength="120" autofocus></label>' +
+        '<label>' + esc(UI.formEmail) + '<input name="email" type="email" required autocomplete="email" maxlength="160"></label>' +
+        '<label>' + esc(UI.formMsg) + '<textarea name="message" required rows="5" maxlength="5000"></textarea></label>' +
+        '<input type="text" name="_honey" tabindex="-1" autocomplete="off" class="mailform__hp" aria-hidden="true">' +
+        '<button type="submit" class="btn btn--solid">' + esc(UI.formSend) + "</button>" +
+        '<p class="mailform__status" role="status" aria-live="polite"></p>' +
+        '<p class="mailform__note">' + esc(UI.formNote) + "</p>" +
+      "</form>";
+    document.body.appendChild(dlg);
+    var mf = dlg.querySelector("form"), fld = mf.elements, sendBtn = mf.querySelector('[type="submit"]');
+    var stat = dlg.querySelector(".mailform__status");
+    openForm.addEventListener("click", function () {
+      if (typeof dlg.showModal === "function") dlg.showModal();
+      else location.href = "mailto:" + S.email;   // very old browsers
+    });
+    dlg.querySelector(".mailform__x").addEventListener("click", function () { dlg.close(); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });   // click on the dark backdrop
+    mf.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (fld._honey.value) return;   // spam bots fill the hidden field
+      sendBtn.disabled = true; sendBtn.textContent = UI.formSending;
+      stat.className = "mailform__status"; stat.textContent = "";
+      fetch("https://formsubmit.co/ajax/" + S.email, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          name: fld.name.value, email: fld.email.value, message: fld.message.value,
+          _subject: UI.formSubject + ": " + fld.name.value, _template: "table", _captcha: "false"
+        })
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        if (String(d.success) !== "true") throw new Error(d.message || "error");
+        stat.textContent = UI.formOk; stat.classList.add("ok"); mf.reset();
+      }).catch(function () {
+        stat.innerHTML = esc(UI.formErr) + ' <a href="mailto:' + esc(S.email) + '">' + esc(S.email) + "</a>.";
+        stat.classList.add("err");
+      }).then(function () { sendBtn.disabled = false; sendBtn.textContent = UI.formSend; });
+    });
+  }
 
   /* ---- NAV: scroll, menu mobile, smooth scroll ------------------------- */
   var nav = $("#nav"), navLinks = $("#navLinks"), burger = $("#burger");
