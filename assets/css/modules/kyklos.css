@@ -1,0 +1,97 @@
+/* =========================================================================
+   Modulo KYKLOS — stile (caricato solo quando si apre il caso Kyklos)
+   ========================================================================= */
+.ky{--ky:#7A1F18;--ky-bg:#F3EEE7;--ky-ink:#2a1715;background:var(--ky-bg);color:var(--ky-ink);position:relative;padding:0!important}
+.ky .cs-h{color:var(--ky)}
+.ky .cs-h::after{background:rgba(122,31,24,.22)}
+.ky-head{padding:0 var(--pad)}
+.ky-lede{font-family:var(--font-display);font-weight:500;font-size:clamp(20px,2.4vw,34px);line-height:1.22;letter-spacing:-.015em;max-width:24ch;margin:0;color:var(--ky-ink)}
+.ky-lede em{font-style:normal;color:var(--ky)}
+.ky-sub{font-size:15px;line-height:1.6;color:rgba(42,23,21,.72);max-width:44ch;margin:18px 0 0}
+/* 02 nascita del marchio (sezione fissata durante lo scroll) */
+.ky-birth{height:300vh;position:relative}
+.ky-birth__stick{position:sticky;top:0;height:calc(100svh - 58px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:clamp(16px,3vw,48px);overflow:hidden}
+.ky-steps{list-style:none;padding:0;margin:clamp(22px,4vh,40px) 0 0;display:grid;gap:10px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.ky-steps li{color:rgba(42,23,21,.35);display:flex;align-items:center;gap:10px;transition:color .3s}
+.ky-steps li::before{content:"";width:22px;height:1.5px;background:currentColor;transition:width .35s var(--ease)}
+.ky-steps li.is-on{color:var(--ky)}
+.ky-steps li.is-on::before{width:46px}
+.ky-stage{position:relative;align-self:stretch;display:grid;place-items:center;padding-right:var(--pad)}
+.ky-lockup{position:relative}
+.ky-svg{position:absolute;left:0;top:0;width:100px;height:auto;color:#bdbdbd;overflow:visible;transform-origin:48.9% 49.6%;will-change:transform}
+.ky-k{fill:#c4c4c4}
+.ky-blade{fill:currentColor}
+.ky-mark{fill:var(--ky);opacity:0}
+.ky-word{position:absolute;left:0;top:0;width:100px;height:auto;fill:var(--ky);clip-path:inset(0 100% 0 0);opacity:0}
+.ky-scrollhint{position:absolute;left:var(--pad);bottom:22px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(42,23,21,.5);transition:opacity .3s}
+.ky-meter{position:absolute;right:var(--pad);bottom:22px;font-size:11px;letter-spacing:.14em;color:rgba(42,23,21,.5)}
+/* 03 fibre in orbita */
+.ky-fibres{overflow:hidden;padding:clamp(70px,10vw,140px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:clamp(20px,4vw,60px)}
+.ky-orbit{position:relative;width:min(560px,80vw);aspect-ratio:1;margin:0 auto}
+.ky-orbit__ring{position:absolute;inset:9%;border:1px dashed rgba(122,31,24,.3);border-radius:50%}
+.ky-orbit__track{position:absolute;inset:0;animation:kyspin 64s linear infinite}
+.ky-orbit:hover .ky-orbit__track,.ky-orbit:focus-within .ky-orbit__track,.ky-orbit:hover .ky-fibre__rot,.ky-orbit:focus-within .ky-fibre__rot{animation-play-state:paused}
+@keyframes kyspin{to{transform:rotate(360deg)}}
+.ky-fibre{position:absolute;width:17%;aspect-ratio:1;transform:translate(-50%,-50%);padding:0;border:0;background:none;cursor:pointer;border-radius:50%}
+.ky-fibre__rot{display:block;width:100%;height:100%;animation:kyspin 64s linear infinite reverse}
+.ky-fibre__in{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--ky-bg);border:1px solid rgba(122,31,24,.25);transition:background .35s,transform .45s var(--ease),border-color .35s,box-shadow .35s}
+.ky-fibre svg{width:54%;height:54%;fill:var(--ky);opacity:.55;transition:opacity .3s}
+.ky-fibre.is-on .ky-fibre__in{background:var(--pastel);border-color:transparent;transform:scale(1.24);box-shadow:0 12px 30px -10px rgba(122,31,24,.5)}
+.ky-fibre.is-on svg{opacity:1}
+.ky-fibre:focus-visible{outline:none}
+.ky-fibre:focus-visible .ky-fibre__in{box-shadow:0 0 0 3px var(--ky)}
+.ky-orbit__core{position:absolute;inset:28%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8%}
+.ky-core-mark{width:58%;height:auto;fill:var(--ky);animation:kyspin 26s linear infinite}
+.ky-core-label{margin:0;text-align:center;font-family:var(--font-display);font-size:clamp(18px,2.2vw,28px);line-height:1.05;color:var(--ky)}
+.ky-core-label .mono{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(42,23,21,.5);margin-bottom:4px}
+.ky-core-label b{font-weight:700;letter-spacing:-.02em}
+/* 04 sito dal vivo */
+.ky-live{padding:clamp(40px,6vw,90px) 0 clamp(80px,10vw,150px)}
+.ky-tabs{display:flex;gap:8px;flex-wrap:wrap;padding:0 var(--pad);margin:26px 0 28px}
+.ky-tabs button{font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:9px 16px;border-radius:999px;border:1px solid rgba(122,31,24,.35);background:transparent;color:var(--ky);cursor:pointer;transition:background .25s,color .25s}
+.ky-tabs button[aria-selected="true"]{background:var(--ky);color:#fff;border-color:var(--ky)}
+.ky-tabs button:focus-visible{outline:2px solid var(--ky);outline-offset:3px}
+.ky-devices{position:relative;padding:0 var(--pad);max-width:1320px;margin:0 auto}
+.ky-laptop{width:79%}
+.ky-laptop__lid{background:#141416;border-radius:14px 14px 6px 6px;padding:0 10px 10px;box-shadow:0 40px 80px -30px rgba(42,23,21,.45)}
+.ky-laptop__bar{display:flex;align-items:center;gap:6px;height:36px;padding:0 4px;font-size:11px}
+.ky-laptop__bar i{width:9px;height:9px;border-radius:50%;background:#3a3a40}
+.ky-url{margin-left:12px;background:#222226;border-radius:6px;padding:4px 12px;flex:1;max-width:360px;color:#c9c9d0;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ky-livedot{margin-left:auto;color:#8CFFA8;letter-spacing:.14em;font-size:10px;white-space:nowrap}
+.ky-livedot::before{content:"● "}
+.ky-laptop__screen{position:relative;aspect-ratio:719/538;overflow-y:auto;overflow-x:hidden;background:#fff;border-radius:4px;scrollbar-width:none;overscroll-behavior:contain}
+.ky-laptop__screen::-webkit-scrollbar{display:none}
+.ky-laptop__screen:focus-visible{outline:2px solid #8CFFA8;outline-offset:3px}
+.ky-laptop__base{height:14px;margin:0 -5%;background:linear-gradient(#2c2c31,#141416);border-radius:0 0 18px 18px}
+.ky-site{transition:opacity .35s}
+.ky-site.is-swap{opacity:0}
+.ky-site__head{position:sticky;top:0;z-index:2;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.ky-site__head img,.ky-seg img{width:100%;max-width:none;display:block}
+.ky-seg{position:relative;overflow:hidden}
+.ky-hero img{position:absolute;left:0;top:0;opacity:0;transition:opacity .9s var(--ease)}
+.ky-hero img.is-on{opacity:1}
+.ky-hero.on-s1:hover img.ky-hero__hover{opacity:1}
+.ky-phone{position:absolute;right:var(--pad);bottom:-7%;width:21%;background:#141416;border-radius:13% / 6%;padding:2.4%;box-shadow:0 40px 70px -25px rgba(42,23,21,.55)}
+.ky-phone__screen{position:relative;aspect-ratio:330/711;border-radius:10% / 4.6%;overflow:hidden;background:#fff;cursor:pointer}
+.ky-phone__screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:translateX(10%);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.ky-phone__screen img.is-on{opacity:1;transform:none}
+.ky-phone__screen img.is-out{opacity:0;transform:translateX(-10%)}
+.ky-phone__notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:39%;height:3.9%;background:#141416;border-radius:0 0 14px 14px;z-index:3}
+.ky-phone__count{position:absolute;left:0;right:0;bottom:-26px;text-align:center;font-size:10px;letter-spacing:.14em;color:rgba(42,23,21,.55)}
+.ky-note{padding:0 var(--pad);margin:clamp(70px,8vw,110px) 0 0;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(42,23,21,.5)}
+/* versione statica (animazioni ridotte) */
+.ky--static .ky-birth{height:auto}
+.ky--static .ky-birth__stick{position:relative;height:auto;padding:clamp(60px,8vw,110px) 0}
+.ky--static .ky-scrollhint,.ky--static .ky-meter{display:none}
+
+@media (max-width:860px){
+  .ky-birth{height:240vh}
+  .ky-birth__stick{grid-template-columns:1fr;align-content:center;gap:28px}
+  .ky-stage{padding:0 var(--pad);align-self:auto;height:min(46svh,420px)}
+  .ky-fibres{grid-template-columns:1fr}
+  .ky-laptop{width:100%}
+  .ky-phone{position:relative;right:auto;bottom:auto;width:52%;margin:30px auto 40px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ky-orbit__track,.ky-fibre__rot,.ky-core-mark{animation:none!important}
+}

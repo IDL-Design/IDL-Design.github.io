@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ilaria De Luca — Graphic &amp; Video Designer</title>
+<meta name="description" content="Portfolio di Ilaria De Luca, graphic &amp; video designer: brand identity, editoria, UI/UX design e packaging.">
+
+<!-- Anteprima quando il link viene condiviso (WhatsApp, email, social): immagine 1200x630 -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://idl-design.github.io/">
+<meta property="og:title" content="Ilaria De Luca — Graphic &amp; Video Designer">
+<meta property="og:description" content="Brand identity, editoria, UI/UX design e packaging.">
+<meta property="og:image" content="https://idl-design.github.io/assets/img/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<meta name="theme-color" content="#0B0B0C">
+
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css?v=20261020g">
+</head>
+<body>
+
+<!-- progress bar -->
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <a class="nav__logo" href="#top" aria-label="Ilaria De Luca — inizio" data-i18n-aria="logoHome">
+    <img src="assets/img/logo.png" alt="Ilaria De Luca" width="57" height="30">
+  </a>
+  <nav class="nav__links" id="navLinks" aria-label="Navigazione principale" data-i18n-aria="navMain">
+    <a href="#work" data-i18n="navWork">Lavori</a>
+    <a href="#about" data-i18n="navAbout">Chi sono</a>
+    <a href="#contact" data-i18n="navContact">Contatti</a>
+    <a class="nav__cta" href="#contact" data-i18n="navCta">Scrivimi</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Lingua" data-i18n-aria="langGroup">
+    <button class="lang__b" type="button" data-lang="it" lang="it" aria-label="Italiano">IT</button>
+    <button class="lang__b" type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+  </div>
+  <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" id="hero" aria-label="Introduzione" data-i18n-aria="heroAria">
+    <div class="hero__glow" id="heroGlow" aria-hidden="true"></div>
+    <div class="hero__inner">
+      <div class="hero__strip" aria-hidden="true">
+        <i class="dia"></i><i class="dia"></i><i class="dia o"></i><i class="dia o"></i>
+        <span class="mono" id="heroKicker">Portfolio · 2026</span>
+      </div>
+      <h1 class="hero__name" id="heroName">
+        <span class="line"><span>Ilaria</span></span>
+        <span class="line"><span>De Luca</span></span>
+      </h1>
+      <p class="hero__role" id="heroRole">Graphic &amp; Video Designer</p>
+      <p class="hero__tag mono" id="heroTag">Visual design · Motion &amp; video · 3D · UX/UI &amp; front-end</p>
+      <div class="hero__contact mono" id="heroContact"></div>
+    </div>
+    <a class="hero__scroll mono" href="#intro" aria-label="Scorri" data-i18n-aria="scroll">
+      <span>scroll</span><i></i>
+    </a>
+  </section>
+
+  <!-- INTRO + MARQUEE -->
+  <section class="intro" id="intro" aria-label="Presentazione" data-i18n-aria="introAria">
+    <p class="intro__text" data-reveal="mask" id="introText">—</p>
+  </section>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track" id="marquee"></div>
+  </div>
+
+  <!-- WORK -->
+  <section class="work" id="work">
+    <div class="section-head" data-stagger="90">
+      <span class="eyebrow mono" data-reveal="up" data-i18n="eyWork">01 — Lavori</span>
+      <h2 class="section-title" data-reveal="mask">Selected work</h2>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filtra i progetti per ambito" data-i18n-aria="filtersAria" data-reveal="up"></div>
+    <div class="work__grid" id="workGrid" data-stagger="80"></div>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section class="caps" id="caps">
+    <div class="section-head" data-stagger="90">
+      <span class="eyebrow mono" data-reveal="up" data-i18n="eyCaps">02 — Cosa faccio</span>
+      <h2 class="section-title" data-reveal="mask">Capabilities</h2>
+    </div>
+    <div class="caps__grid" id="capsGrid" data-stagger="90"></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="section-head" data-stagger="90">
+      <span class="eyebrow mono" data-reveal="up" data-i18n="eyAbout">03 — Chi sono</span>
+      <h2 class="section-title" id="aboutHeading" data-reveal="mask">About</h2>
+    </div>
+    <div class="about__body">
+      <div class="about__photo" id="aboutPhoto" data-reveal="left" aria-hidden="true"></div>
+      <div class="about__text" id="aboutText" data-stagger="110"></div>
+    </div>
+    <ul class="facts" id="facts" data-stagger="80"></ul>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact__inner" data-stagger="90">
+      <span class="eyebrow mono" data-reveal="up" data-i18n="eyContact">04 — Contatti</span>
+      <h2 class="contact__title" id="contactTitle" data-reveal="mask">Lavoriamo insieme?</h2>
+      <p class="contact__text" id="contactText" data-reveal="up"></p>
+      <a class="contact__mail" id="contactMail" href="#" data-reveal="up">—</a>
+      <div class="contact__meta mono" id="contactMeta" data-reveal="up"></div>
+      <div class="contact__actions" id="contactActions" data-reveal="up"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <a class="footer__brand" href="#top" aria-label="Torna su" data-i18n-aria="backTop">
+    <img class="footer__mark" src="assets/img/logo.png" alt="Ilaria De Luca">
+    <span class="mono" id="footName">Ilaria De Luca</span>
+  </a>
+  <span class="mono" id="footNote">© <span id="footYear"></span></span>
+  <a class="mono footer__top" href="#top" data-i18n="backTopLabel">↑ Torna su</a>
+  <p class="footer__credit mono" id="footCredit"></p>
+</footer>
+
+<!-- CASE STUDY VIEWER (si apre cliccando un progetto; indirizzo diretto: #/nome-progetto) -->
+<div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="caseTitle" hidden>
+  <span class="case__scan" aria-hidden="true"></span>
+  <header class="case__hud">
+    <div class="hud__l mono">
+      <span class="hud__dot" aria-hidden="true"></span>
+      <span class="hud__brand" data-i18n="hudBrand">IDL / Archivio</span>
+      <span class="hud__sep" aria-hidden="true">▸</span>
+      <span id="caseCode">Caso 01/11</span>
+      <span class="hud__sec" id="caseSection"></span>
+    </div>
+    <div class="hud__r mono">
+      <span class="hud__frame" id="caseFrame" aria-hidden="true">Frame 00/00</span>
+      <button class="hud__btn hud__lang" id="caseLang" type="button">EN</button>
+      <button class="hud__btn" id="casePrev" type="button" aria-label="Caso precedente" data-i18n-aria="prevCase">←</button>
+      <button class="hud__btn" id="caseNext" type="button" aria-label="Caso successivo" data-i18n-aria="nextCaseAria">→</button>
+      <button class="hud__btn hud__close" id="caseClose" type="button" aria-label="Chiudi il caso studio" data-i18n-aria="closeCase">Esc ✕</button>
+    </div>
+    <div class="hud__progress" aria-hidden="true"><i id="caseProgress"></i></div>
+  </header>
+  <div class="case__scroll" id="caseScroll">
+    <div class="case__inner" id="caseInner"></div>
+  </div>
+</div>
+
+<!-- INSPECT: tavola a tutto schermo, zoom e trascinamento -->
+<div class="inspect" id="inspect" role="dialog" aria-modal="true" aria-label="Ispeziona la tavola" data-i18n-aria="inspectAria" hidden>
+  <div class="inspect__hud mono">
+    <span id="inspectCap"></span>
+    <span class="inspect__hint" data-i18n="inspectHint">Clic: adatta / ingrandisci · trascina per muoverti · ← → tavole</span>
+    <button class="hud__btn" id="inspectClose" type="button" aria-label="Chiudi l'ispezione" data-i18n-aria="closeInspect">Esc ✕</button>
+  </div>
+  <div class="inspect__view" id="inspectView"><img id="inspectImg" alt="" draggable="false"></div>
+  <button class="inspect__nav inspect__nav--prev" id="inspectPrev" type="button" aria-label="Tavola precedente" data-i18n-aria="prevPlate">←</button>
+  <button class="inspect__nav inspect__nav--next" id="inspectNext" type="button" aria-label="Tavola successiva" data-i18n-aria="nextPlate">→</button>
+</div>
+
+<script src="assets/projects/plates.js?v=20261020g"></script>
+<script src="content.js?v=20261020g"></script>
+<script src="assets/js/main.js?v=20261020g"></script>
+</body>
+</html>

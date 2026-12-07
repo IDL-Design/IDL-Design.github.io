@@ -1,0 +1,141 @@
+/* =========================================================================
+   Modulo OHO — stile (caricato solo quando si apre il caso OHO)
+   Tavolozza misurata sulle sue tavole: bordeaux #75121B, arancio #F5A121,
+   formati S #006C8C · M #75121B · L #417436 · XL #48387A, "bianco agar" #F4ECEA.
+   ========================================================================= */
+.oh{--m-bg:#F4ECEA;--m-ink:#2B1416;--m-accent:#75121B;--m-soft:rgba(43,20,22,.62);--m-line:rgba(117,18,27,.22);--oh-or:#F5A121}
+.oh :focus-visible{outline:2px solid #75121B;outline-offset:3px}
+.oh-edge{position:absolute;left:0;top:1px;width:100%;height:48px;transform:translateY(-100%);fill:var(--m-bg);z-index:2;pointer-events:none;display:block}
+.oh-head .mod-note{padding:0;margin:18px 0 0}
+
+/* ---- 01 solido, liquido, solido ---- */
+.oh-melt__stick,.oh-fold__stick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:clamp(16px,3vw,48px);background:var(--m-bg)}
+.oh-melt__stage,.oh-fold__stage{position:relative;align-self:stretch;min-height:0}
+.oh-melt__cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.oh-melt__cap{position:absolute;left:50%;bottom:60px;margin:0;width:max-content;max-width:calc(100% - 40px);transform:translate(-50%,8px);opacity:0;
+  font-size:11px;line-height:1.5;letter-spacing:.08em;text-transform:uppercase;color:var(--m-soft);text-align:center;pointer-events:none}
+.oh-static{display:none;margin:0}
+.oh-melt__cap:lang(en){text-wrap:balance}  /* EN: niente parola orfana sul telefono */
+
+/* ---- 02 un colore per formato ---- */
+.oh-chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}
+.oh-chip{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;min-width:52px;padding:0 14px;border-radius:999px;border:1px solid var(--m-line);
+  background:transparent;color:var(--m-ink);font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.oh-chip i{width:9px;height:9px;border-radius:50%;background:var(--c);transition:background .3s}
+.oh-chip.is-on{background:var(--c);border-color:var(--c);color:#fff}
+.oh-chip.is-on i{background:#fff}
+.oh-fold__stage{perspective:1600px;perspective-origin:50% 42%;touch-action:pan-y;--u:.5;--cy:50%}
+.oh-fold__stage.is-turn{cursor:grab}
+.oh-fold__stage.is-drag{cursor:grabbing}
+.oh-fold__shadow{position:absolute;left:50%;top:var(--cy);width:calc(var(--u) * 980px);height:calc(var(--u) * 360px);transform:translate(-50%,-8%);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(60,20,22,.24),rgba(60,20,22,.08) 60%,rgba(60,20,22,0));opacity:0;pointer-events:none}
+.oh-box{position:absolute;left:50%;top:var(--cy);width:calc(var(--u) * 535px);height:calc(var(--u) * 319px);margin:calc(var(--u) * -159.5px) 0 0 calc(var(--u) * -267.5px);
+  transform-style:preserve-3d;will-change:transform}
+.oh-face{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.oh-face__cur,.oh-face__nx{position:absolute;inset:0;background-repeat:no-repeat;background-size:calc(var(--u) * 535px) calc(var(--u) * 677px)}
+.oh-face__nx{clip-path:polygon(0 100%,100% 100%,100% 100%,0 100%)}
+.oh-face::before{content:"";position:absolute;inset:0;border:1px solid rgba(217,217,217,var(--line,1));z-index:2;pointer-events:none}
+.oh-face--top{left:0;top:0;width:100%;height:100%}
+.oh-face--top i{background-position:0 calc(var(--u) * -179px)}
+.oh-face--back{left:0;top:calc(var(--u) * -179px);width:100%;height:calc(var(--u) * 179px);transform-origin:50% 100%}
+.oh-face--back i{background-position:0 0}
+.oh-face--front{left:0;top:100%;width:100%;height:calc(var(--u) * 179px);transform-origin:50% 0}
+.oh-face--front i{background-position:0 calc(var(--u) * -498px)}
+.oh-face--w,.oh-face--e{top:0;width:calc(var(--u) * 179px);height:100%;background:#fff}
+.oh-face--w{left:calc(var(--u) * -179px);transform-origin:100% 50%}
+.oh-face--e{left:100%;transform-origin:0 50%}
+.oh-face--w::before,.oh-face--e::before{border-color:#D9D9D9}
+.oh-face--w::after,.oh-face--e::after{content:"";position:absolute;inset:0;background:#2B1416;opacity:var(--shade,0);pointer-events:none}
+
+/* ---- 03 la label ---- */
+.oh-label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"head fan" "photo fan" "photo code";
+  column-gap:clamp(20px,4vw,60px);row-gap:30px;align-items:start}
+.oh-label__head{grid-area:head}
+.oh-label__photo{grid-area:photo;margin:0;padding:0 0 0 var(--pad)}
+.oh-label__photo img{display:block;width:100%;max-width:560px;height:auto;border-radius:14px;box-shadow:0 30px 60px -30px rgba(43,20,22,.35);will-change:transform}
+.oh-fan{grid-area:fan;position:relative;margin-right:var(--pad);height:min(640px,72vh);min-height:460px;--tw:clamp(170px,17vw,250px)}
+.oh-twine{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.oh-twine path{fill:none;stroke-width:3;stroke-linecap:round}
+.oh-twine__s{stroke:#CF993B}
+.oh-twine__sh{stroke:#B37802;opacity:.55;transform:translateY(1.5px)}
+.oh-fan__tags{position:absolute;inset:0;touch-action:pan-y}
+.oh-tag{position:absolute;top:44px;left:0;width:var(--tw);aspect-ratio:346/503;padding:0;border:0;background:none;cursor:pointer;perspective:1400px;
+  transform-origin:50% 8.53%;border-radius:17% / 11.7%;transition:transform .4s cubic-bezier(.2,.7,.2,1);-webkit-tap-highlight-color:transparent}
+.oh-tag__in{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+.oh-tag.is-flipped .oh-tag__in{transform:rotateY(180deg)}
+.oh-tag__f,.oh-tag__b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.oh-tag__b{transform:rotateY(180deg)}
+.oh-tag img{display:block;width:100%;height:100%;filter:drop-shadow(0 14px 16px rgba(43,20,22,.2));-webkit-user-drag:none;user-select:none}
+.oh-tag__hot{position:absolute;border:2px solid #75121B;background:rgba(245,161,33,.18);border-radius:4px;opacity:0;pointer-events:none;
+  transition:opacity .25s,left .3s,top .3s,width .3s,height .3s}
+.oh-tag__hot.is-on{opacity:1}
+.oh-tag.is-out{transition:transform .24s cubic-bezier(.4,0,.6,1)}
+.oh-fan__tags.is-drag .oh-tag{transition:none}
+.oh-deck{display:none}
+.oh-code{grid-area:code;margin-right:var(--pad)}
+.oh-code__t{margin:0 0 12px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--m-accent)}
+.oh-code__chips{display:flex;flex-wrap:wrap;gap:8px}
+.oh-code__chip{min-width:48px;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--m-line);background:transparent;color:var(--m-accent);
+  font-family:var(--font-mono);font-size:13px;letter-spacing:.06em;cursor:pointer;transition:background .25s,color .25s}
+.oh-code__chip[aria-pressed="true"]{background:var(--m-accent);border-color:var(--m-accent);color:#fff}
+.oh-code__out{margin:14px 0 0;min-height:3em;max-width:46ch;font-size:15px;line-height:1.5;color:var(--m-ink)}
+.oh-code .mod-note{padding:0;margin:20px 0 0}
+.oh-code__out:lang(en){text-wrap:pretty}
+
+/* ---- versione statica (riduci animazioni) ---- */
+.oh--static .oh-melt__stick,.oh--static .oh-fold__stick{height:auto;padding:clamp(60px,8vw,110px) 0;align-items:center}
+.oh--static .oh-melt__stage{display:none}
+.oh--static .oh-melt__stick{grid-template-columns:1fr;gap:40px}
+.oh--static .oh-static{display:block;padding:0 var(--pad)}
+.oh--static .oh-melt__note{display:none}  /* senza animazione restano solo i vettori della tavola 01: la nota non serve */
+.oh-static__row{display:flex;align-items:center;justify-content:center;gap:clamp(24px,5vw,80px)}
+.oh-static__mark{width:min(22%,200px);height:auto}
+.oh-static__oho{width:min(30%,280px);height:auto}
+.oh-static__lock{width:min(30%,270px);height:auto}
+.oh-static figcaption{margin-top:26px;text-align:center;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--m-soft)}
+.oh--static .oh-fold__stage{height:min(70vh,620px)}
+.oh--static .oh-fan{--tw:clamp(140px,13vw,190px)}
+
+/* ---- tablet verticale e telefono ---- */
+@media (max-width:860px){
+  .oh-melt__stick,.oh-fold__stick{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:stretch;gap:12px}
+  .oh-melt__stick>.mod-head,.oh-fold__stick>.mod-head{padding-top:48px}
+  .oh-melt .oh-steps{grid-auto-flow:column;justify-content:start;gap:22px;margin-top:22px}
+  .oh-melt .oh-steps li::before{width:14px}
+  .oh-melt .oh-steps li.is-on::before{width:28px}
+  .oh-melt .mod-lede{max-width:26ch}
+  .oh-fold__steps{display:none!important}
+  .oh-fold .mod-lede{max-width:30ch}
+  .oh-label{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "fan" "code" "photo";row-gap:28px}
+  .oh-label__photo{padding:0 var(--pad)}
+  .oh-label__photo img{max-width:none}
+  .oh-fan{margin:0 var(--pad);height:calc(var(--tw) * 1.4538 + 96px);min-height:0;--tw:min(230px,26vw)}
+  .oh-code{margin:0 var(--pad)}
+  .oh--static .oh-melt__stick,.oh--static .oh-fold__stick{grid-template-rows:auto}
+  .oh--static .oh-fan{--tw:min(200px,27vw)}
+}
+@media (max-width:560px){
+  .oh-melt__stick>.mod-head,.oh-fold__stick>.mod-head{padding-top:26px}
+  .oh .cs-h{margin-bottom:14px}
+  .oh .mod-lede{font-size:21px}
+  .oh-melt .oh-steps{display:none}
+  .oh-fold__sub{display:none}
+  .oh-chips{margin-top:16px;gap:6px}
+  .oh-chip{height:44px;min-width:56px;padding:0 12px}
+  .oh-head .mod-note{margin-top:12px;font-size:10px}
+  .oh-melt__cap{bottom:52px;max-width:calc(100% - 48px);font-size:10px}
+  .oh-static__row{flex-direction:column;gap:34px}
+  .oh-static__mark{width:46%}.oh-static__oho{width:62%}.oh-static__lock{width:58%}
+  /* mazzo di cartellini */
+  .oh--deck .oh-fan{--tw:min(240px,62vw);height:calc(var(--tw) * 1.4538 + 96px)}
+  .oh--deck .oh-tag{top:10px}
+  .oh--deck .oh-deck{display:flex;position:absolute;left:50%;bottom:0;transform:translateX(-50%);align-items:center;gap:18px;z-index:6}
+  .oh-deck__btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--m-line);background:var(--m-bg);color:var(--m-accent);font-size:22px;line-height:1;cursor:pointer;padding:0 0 3px}
+  .oh-deck__n{font-size:12px;letter-spacing:.14em;color:var(--m-soft);min-width:3ch;text-align:center}
+  .oh-code__chip{height:44px}
+  .oh-code__out{font-size:14px}
+  .oh--static .oh-fan{--tw:min(240px,62vw)}
+}
+@media (prefers-reduced-motion:reduce){
+  .oh-tag,.oh-tag__in,.oh-chip,.oh-tag__hot{transition:none!important}
+}

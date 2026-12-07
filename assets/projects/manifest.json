@@ -1,0 +1,549 @@
+{
+ "station-to-station": [
+  {
+   "page": 3,
+   "src": "assets/projects/station-to-station/01",
+   "w": 1734,
+   "h": 1062,
+   "caption": "CD e booklet"
+  },
+  {
+   "page": 4,
+   "src": "assets/projects/station-to-station/02",
+   "w": 2000,
+   "h": 1034,
+   "caption": "Interno booklet"
+  },
+  {
+   "page": 5,
+   "src": "assets/projects/station-to-station/03",
+   "w": 2000,
+   "h": 1034,
+   "caption": "Interno booklet"
+  }
+ ],
+ "cifra-x": [
+  {
+   "page": 6,
+   "src": "assets/projects/cifra-x/01",
+   "w": 1623,
+   "h": 1088,
+   "caption": "Copertina pubblicazione"
+  },
+  {
+   "page": 7,
+   "src": "assets/projects/cifra-x/02",
+   "w": 2000,
+   "h": 1368,
+   "caption": "Interno"
+  },
+  {
+   "page": 8,
+   "src": "assets/projects/cifra-x/03",
+   "w": 2000,
+   "h": 1369,
+   "caption": "Interno"
+  },
+  {
+   "page": 9,
+   "src": "assets/projects/cifra-x/04",
+   "w": 2000,
+   "h": 1368,
+   "caption": "Interno"
+  }
+ ],
+ "kristalia": [
+  {
+   "page": 10,
+   "src": "assets/projects/kristalia/01",
+   "w": 1540,
+   "h": 962,
+   "caption": "Catalogo"
+  },
+  {
+   "page": 11,
+   "src": "assets/projects/kristalia/02",
+   "w": 2000,
+   "h": 1267,
+   "caption": "Interno catalogo"
+  }
+ ],
+ "gazel-second-life": [
+  {
+   "page": 12,
+   "src": "assets/projects/gazel-second-life/01",
+   "w": 1647,
+   "h": 1088,
+   "caption": "Rivista"
+  },
+  {
+   "page": 13,
+   "src": "assets/projects/gazel-second-life/02",
+   "w": 2000,
+   "h": 1356,
+   "caption": "Interno rivista"
+  },
+  {
+   "page": 14,
+   "src": "assets/projects/gazel-second-life/03",
+   "w": 2000,
+   "h": 1356,
+   "caption": "Interno rivista"
+  }
+ ],
+ "craf": [
+  {
+   "page": 16,
+   "src": "assets/projects/craf/01",
+   "w": 1584,
+   "h": 816,
+   "caption": "Logo"
+  },
+  {
+   "page": 17,
+   "src": "assets/projects/craf/02",
+   "w": 2000,
+   "h": 1105,
+   "caption": "Coordinato d'ufficio"
+  },
+  {
+   "page": 18,
+   "src": "assets/projects/craf/03",
+   "w": 2000,
+   "h": 1000,
+   "caption": "Brochure generale"
+  },
+  {
+   "page": 19,
+   "src": "assets/projects/craf/04",
+   "w": 2000,
+   "h": 999,
+   "caption": "Brochure mostra"
+  },
+  {
+   "page": 20,
+   "src": "assets/projects/craf/05",
+   "w": 2000,
+   "h": 1335,
+   "caption": "Poster"
+  },
+  {
+   "page": 21,
+   "src": "assets/projects/craf/06",
+   "w": 2000,
+   "h": 916,
+   "caption": "Sito web"
+  }
+ ],
+ "round": [
+  {
+   "page": 22,
+   "src": "assets/projects/round/01",
+   "w": 2000,
+   "h": 901,
+   "caption": "Studio del logo"
+  },
+  {
+   "page": 23,
+   "src": "assets/projects/round/02",
+   "w": 2000,
+   "h": 1274,
+   "caption": "Immagine coordinata"
+  },
+  {
+   "page": 24,
+   "src": "assets/projects/round/03",
+   "w": 2000,
+   "h": 1221,
+   "caption": "Coordinati"
+  }
+ ],
+ "kyklos": [
+  {
+   "page": 25,
+   "src": "assets/projects/kyklos/01",
+   "w": 2000,
+   "h": 1227,
+   "caption": "Studio del logo e del marchio"
+  },
+  {
+   "page": 26,
+   "src": "assets/projects/kyklos/02",
+   "w": 2000,
+   "h": 1122,
+   "caption": "Coordinato d'ufficio"
+  },
+  {
+   "page": 27,
+   "src": "assets/projects/kyklos/03",
+   "w": 2000,
+   "h": 710,
+   "caption": "Poster"
+  },
+  {
+   "page": 28,
+   "src": "assets/projects/kyklos/04",
+   "w": 2000,
+   "h": 710,
+   "caption": "Poster"
+  },
+  {
+   "page": 29,
+   "src": "assets/projects/kyklos/05",
+   "w": 1377,
+   "h": 1306,
+   "caption": "Icone fibre"
+  },
+  {
+   "page": 30,
+   "src": "assets/projects/kyklos/06",
+   "w": 1972,
+   "h": 1443,
+   "caption": "Brochure"
+  },
+  {
+   "page": 31,
+   "src": "assets/projects/kyklos/07",
+   "w": 1972,
+   "h": 1443,
+   "caption": "Brochure"
+  },
+  {
+   "page": 32,
+   "src": "assets/projects/kyklos/08",
+   "w": 1972,
+   "h": 1443,
+   "caption": "Brochure"
+  },
+  {
+   "page": 33,
+   "src": "assets/projects/kyklos/09",
+   "w": 1972,
+   "h": 1443,
+   "caption": "Brochure"
+  },
+  {
+   "page": 34,
+   "src": "assets/projects/kyklos/10",
+   "w": 2000,
+   "h": 756,
+   "caption": "Brochure"
+  },
+  {
+   "page": 35,
+   "src": "assets/projects/kyklos/11",
+   "w": 2000,
+   "h": 1394,
+   "caption": "Mini catalogo · copertina"
+  },
+  {
+   "page": 36,
+   "src": "assets/projects/kyklos/12",
+   "w": 2000,
+   "h": 1433,
+   "caption": "Mini catalogo"
+  },
+  {
+   "page": 37,
+   "src": "assets/projects/kyklos/13",
+   "w": 2000,
+   "h": 1433,
+   "caption": "Mini catalogo"
+  },
+  {
+   "page": 38,
+   "src": "assets/projects/kyklos/14",
+   "w": 2000,
+   "h": 1433,
+   "caption": "Mini catalogo"
+  },
+  {
+   "page": 39,
+   "src": "assets/projects/kyklos/15",
+   "w": 2000,
+   "h": 888,
+   "caption": "Label"
+  },
+  {
+   "page": 40,
+   "src": "assets/projects/kyklos/16",
+   "w": 2000,
+   "h": 1209,
+   "caption": "Sito web desktop"
+  },
+  {
+   "page": 41,
+   "src": "assets/projects/kyklos/17",
+   "w": 2000,
+   "h": 1209,
+   "caption": "Sito web mobile"
+  },
+  {
+   "page": 42,
+   "src": "assets/projects/kyklos/18",
+   "w": 2000,
+   "h": 1209,
+   "caption": "Sito web desktop"
+  },
+  {
+   "page": 43,
+   "src": "assets/projects/kyklos/19",
+   "w": 2000,
+   "h": 1209,
+   "caption": "Sito web mobile"
+  },
+  {
+   "page": 44,
+   "src": "assets/projects/kyklos/20",
+   "w": 2000,
+   "h": 1209,
+   "caption": "Sito web mobile"
+  },
+  {
+   "page": 45,
+   "src": "assets/projects/kyklos/21",
+   "w": 2000,
+   "h": 1209,
+   "caption": "Sito web desktop"
+  },
+  {
+   "page": 46,
+   "src": "assets/projects/kyklos/22",
+   "w": 2000,
+   "h": 1209,
+   "caption": "Sito web mobile"
+  },
+  {
+   "page": 47,
+   "src": "assets/projects/kyklos/23",
+   "w": 2000,
+   "h": 1209,
+   "caption": "Sito web mobile"
+  },
+  {
+   "page": 48,
+   "src": "assets/projects/kyklos/24",
+   "w": 2000,
+   "h": 1209,
+   "caption": "Sito web desktop"
+  },
+  {
+   "page": 49,
+   "src": "assets/projects/kyklos/25",
+   "w": 2000,
+   "h": 1209,
+   "caption": "Sito web desktop"
+  },
+  {
+   "page": 50,
+   "src": "assets/projects/kyklos/26",
+   "w": 2000,
+   "h": 1209,
+   "caption": "Sito web mobile"
+  },
+  {
+   "page": 51,
+   "src": "assets/projects/kyklos/27",
+   "w": 2000,
+   "h": 1209,
+   "caption": "Sito web mobile"
+  },
+  {
+   "page": 52,
+   "src": "assets/projects/kyklos/28",
+   "w": 2000,
+   "h": 1209,
+   "caption": "Sito web mobile"
+  },
+  {
+   "page": 53,
+   "src": "assets/projects/kyklos/29",
+   "w": 2000,
+   "h": 1209,
+   "caption": "Sito web desktop"
+  },
+  {
+   "page": 54,
+   "src": "assets/projects/kyklos/30",
+   "w": 2000,
+   "h": 1209,
+   "caption": "Sito web mobile"
+  },
+  {
+   "page": 55,
+   "src": "assets/projects/kyklos/31",
+   "w": 2000,
+   "h": 1209,
+   "caption": "Sito web mobile"
+  }
+ ],
+ "hotel-la-pergola": [
+  {
+   "page": 57,
+   "src": "assets/projects/hotel-la-pergola/01",
+   "w": 1903,
+   "h": 1088,
+   "caption": "Sito web desktop"
+  },
+  {
+   "page": 58,
+   "src": "assets/projects/hotel-la-pergola/02",
+   "w": 2000,
+   "h": 855,
+   "caption": "Griglia"
+  },
+  {
+   "page": 59,
+   "src": "assets/projects/hotel-la-pergola/03",
+   "w": 1897,
+   "h": 1217,
+   "caption": "Palette colori"
+  },
+  {
+   "page": 60,
+   "src": "assets/projects/hotel-la-pergola/04",
+   "w": 2000,
+   "h": 1035,
+   "caption": "Tipografia · Playfair Display"
+  },
+  {
+   "page": 61,
+   "src": "assets/projects/hotel-la-pergola/05",
+   "w": 2000,
+   "h": 1010,
+   "caption": "Tipografia · Nunito Sans"
+  },
+  {
+   "page": 62,
+   "src": "assets/projects/hotel-la-pergola/06",
+   "w": 2000,
+   "h": 1209,
+   "caption": "Sito web desktop"
+  },
+  {
+   "page": 63,
+   "src": "assets/projects/hotel-la-pergola/07",
+   "w": 2000,
+   "h": 1209,
+   "caption": "Sito web desktop"
+  },
+  {
+   "page": 64,
+   "src": "assets/projects/hotel-la-pergola/08",
+   "w": 2000,
+   "h": 1209,
+   "caption": "Sito web mobile"
+  },
+  {
+   "page": 65,
+   "src": "assets/projects/hotel-la-pergola/09",
+   "w": 2000,
+   "h": 1209,
+   "caption": "Sito web mobile"
+  },
+  {
+   "page": 66,
+   "src": "assets/projects/hotel-la-pergola/10",
+   "w": 2000,
+   "h": 1209,
+   "caption": "Sito web mobile"
+  },
+  {
+   "page": 67,
+   "src": "assets/projects/hotel-la-pergola/11",
+   "w": 2000,
+   "h": 1209,
+   "caption": "Sito web desktop"
+  },
+  {
+   "page": 68,
+   "src": "assets/projects/hotel-la-pergola/12",
+   "w": 2000,
+   "h": 1209,
+   "caption": "Sito web mobile"
+  }
+ ],
+ "sounds2go": [
+  {
+   "page": 69,
+   "src": "assets/projects/sounds2go/01",
+   "w": 744,
+   "h": 1088,
+   "caption": "App mobile"
+  },
+  {
+   "page": 70,
+   "src": "assets/projects/sounds2go/02",
+   "w": 2000,
+   "h": 1209,
+   "caption": "App mobile"
+  },
+  {
+   "page": 71,
+   "src": "assets/projects/sounds2go/03",
+   "w": 2000,
+   "h": 1212,
+   "caption": "App mobile"
+  }
+ ],
+ "zodiak": [
+  {
+   "page": 72,
+   "src": "assets/projects/zodiak/01",
+   "w": 1832,
+   "h": 1019,
+   "caption": "Moodboard"
+  },
+  {
+   "page": 73,
+   "src": "assets/projects/zodiak/02",
+   "w": 2000,
+   "h": 1209,
+   "caption": "App mobile"
+  },
+  {
+   "page": 74,
+   "src": "assets/projects/zodiak/03",
+   "w": 2000,
+   "h": 1209,
+   "caption": "App mobile"
+  }
+ ],
+ "oho": [
+  {
+   "page": 76,
+   "src": "assets/projects/oho/01",
+   "w": 2000,
+   "h": 640,
+   "caption": "Studio del marchio e del logo"
+  },
+  {
+   "page": 77,
+   "src": "assets/projects/oho/02",
+   "w": 2000,
+   "h": 765,
+   "caption": "Packaging primario"
+  },
+  {
+   "page": 78,
+   "src": "assets/projects/oho/03",
+   "w": 1890,
+   "h": 1443,
+   "caption": "Grafica involucro per formati"
+  },
+  {
+   "page": 79,
+   "src": "assets/projects/oho/04",
+   "w": 1666,
+   "h": 1443,
+   "caption": "Packaging con involucro e fascetta"
+  },
+  {
+   "page": 80,
+   "src": "assets/projects/oho/05",
+   "w": 2000,
+   "h": 1293,
+   "caption": "Packaging con label · OHO No Pack"
+  }
+ ]
+}

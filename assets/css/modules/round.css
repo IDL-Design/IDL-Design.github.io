@@ -1,0 +1,162 @@
+/* =========================================================================
+   Modulo ROUND — stile (prefisso .rd-; caricato solo quando si apre il caso)
+   Carta bianca, inchiostro nero, guide ciano #75BAE8 e magenta #E2007A di p22.
+   ========================================================================= */
+.rd{--m-bg:#FFFFFF;--m-ink:#0E0E0E;--m-accent:#E2007A;--m-soft:rgba(14,14,14,.62);--m-line:rgba(14,14,14,.14)}
+
+/* ---- capitoli fissati: testo a sinistra, stage a destra ---- */
+.rd-o__stick,.rd-pt__stick{display:grid;grid-template-columns:minmax(300px,.9fr) minmax(0,1.6fr);gap:clamp(16px,3vw,48px);align-items:center}
+.rd-head .mod-lede{max-width:22ch}
+
+/* 02 La O */
+.rd-o__stage{position:relative;align-self:stretch;min-height:0}
+.rd-o__box{position:absolute;inset:48px var(--pad) 48px 0}
+.rd-rack{position:absolute;left:0;top:0;max-width:none;height:auto;will-change:opacity,transform}
+.rd-o__svg,.rd-guides{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.rd-o__svg{fill:#000}
+.rd-guides line{stroke:#75BAE8;stroke-width:1;stroke-dasharray:7 6.5;fill:none}
+.rd-guides{visibility:hidden}
+.rd-ann line{stroke-linecap:butt}
+.rd-o__fig{display:none}
+.rd-meter{opacity:0;font-variant-numeric:tabular-nums}
+
+/* 03 Il pattern */
+.rd-pt .cs-h{color:#0E0E0E}
+.rd-pt .cs-h::after{background:rgba(14,14,14,.22)}
+.rd-pt__wash{position:absolute;inset:0;z-index:0;background:#F5C700;clip-path:circle(0 at 50% 50%);will-change:clip-path}
+.rd-pt__head{position:relative;z-index:3}
+.rd-pt__panel{position:relative;z-index:2;align-self:stretch;margin:24px var(--pad) 24px 0;touch-action:pan-y;min-height:0}
+.rd-pt__cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.rd-bags{position:absolute;inset:0;visibility:hidden}
+.rd-bags.is-on{visibility:visible}
+.rd-bagw{position:absolute}
+.rd-bag{display:block;width:100%;padding:0;margin:0;border:0;background:none;border-radius:2px;
+  transition:transform .45s var(--ease),filter .45s var(--ease)}
+.rd-bag svg{display:block;width:100%;height:100%;overflow:visible}
+@media (hover:hover) and (pointer:fine){.rd-bag:hover{transform:translateY(-10px) rotate(-1.5deg);filter:drop-shadow(0 18px 30px rgba(0,0,0,.18))}}
+.rd-bag__lab{display:block;margin-top:12px;text-align:center;font-size:11px;line-height:1.35;letter-spacing:.12em;text-transform:uppercase;color:var(--m-soft);opacity:0}
+.rd-legend{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.rd-legend li{display:inline-flex;align-items:center;gap:8px;padding:7px 12px 7px 8px;border-radius:999px;border:1px solid rgba(14,14,14,.3);color:#0E0E0E;
+  background:rgba(255,255,255,.0);transition:background .3s,color .3s,border-color .3s}
+.rd-legend i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--ink);box-shadow:inset 0 0 0 3.5px var(--bg),0 0 0 1px rgba(14,14,14,.22)}
+.rd-legend li.is-on{background:#0E0E0E;color:#fff;border-color:#0E0E0E}
+
+/* 04 L'immagine coordinata */
+.rd-co__a,.rd-co__b{display:grid;grid-template-columns:minmax(300px,.9fr) minmax(0,1.6fr);gap:clamp(16px,3vw,48px);align-items:start}
+.rd-co__head{position:sticky;top:24vh}
+.rd-cards{--cw:clamp(300px,30vw,440px);display:grid;gap:56px;padding-right:var(--pad);padding-top:8vh}
+.rd-cardw{width:var(--cw);margin-left:calc((100% - var(--cw)) * var(--i) / 2);perspective:1100px}
+.rd-card{position:relative;display:block;width:100%;aspect-ratio:364/230;padding:0;margin:0;border:0;background:none;cursor:pointer;
+  border-radius:4.23% / 6.7%;transform-style:preserve-3d;will-change:transform,opacity;opacity:0;-webkit-tap-highlight-color:transparent}
+.rd-card__in{position:absolute;inset:0;display:block;transform-style:preserve-3d;will-change:transform}
+.rd-card__in.is-manual{transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+.rd-card__f{position:absolute;inset:0;display:block;border-radius:4.23% / 6.7%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.45)}
+.rd-card__f svg,.rd-card__f img{display:block;width:100%;height:100%}
+.rd-card__f--b{transform:rotateY(180deg)}
+.rd-card:focus-visible{outline:2px solid #E2007A;outline-offset:4px}
+.rd-card__lab{display:block;margin-top:16px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--m-soft)}
+.rd-co__b{margin-top:clamp(90px,11vw,160px);align-items:center}
+.rd-env__lede{font-size:clamp(20px,1.8vw,24px);max-width:22ch}
+.rd-envw{padding-right:var(--pad)}
+.rd-env{display:block;width:min(760px,100%);padding:0;margin:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;will-change:transform}
+.rd-env:focus-visible{outline:2px solid #E2007A;outline-offset:4px}
+.rd-env__sp{display:block;aspect-ratio:804/153}
+.rd-env__bw{display:block;position:relative;perspective:1100px;perspective-origin:50% 0;box-shadow:0 22px 40px -24px rgba(0,0,0,.25)}
+.rd-env__body{display:block;width:100%;height:auto}
+.rd-env__flap{position:absolute;left:0;bottom:100%;width:100%;aspect-ratio:804/153;transform-origin:50% 100%;transform-style:preserve-3d;transform:rotateX(-180deg);will-change:transform}
+.rd-env__flap.is-manual{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.rd-env__flap img{position:absolute;left:0;top:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.rd-env__out{transform:rotateX(180deg);object-fit:contain;object-position:50% 0}
+.rd-envs{display:none}
+.rd-note{margin:clamp(70px,8vw,110px) 0 0}
+
+/* ---- "riduci animazioni": stati finali statici ---- */
+.rd-o.is-static .mod-stick,.rd-pt.is-static .mod-stick{height:auto;overflow:visible;padding:clamp(60px,8vw,110px) 0;align-items:start}
+.rd-o.is-static .rd-o__box{display:none}
+.rd-o.is-static .rd-o__fig{display:flex;flex-direction:column;align-items:center;gap:clamp(28px,4vw,48px);padding:0 var(--pad) 0 0}
+.rd-o__figrack{width:min(520px,90%);height:auto}
+.rd-tri{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(16px,3vw,36px);margin:0}
+.rd-tri__it{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px}
+.rd-tri__it svg{width:120px;height:120px}
+.rd-tri__it figcaption{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--m-soft)}
+.rd-o__figword{width:min(735px,92%);height:auto;fill:#000}
+.rd-pt.is-static .rd-pt__wash{display:none}
+.rd-pt.is-static .rd-pt__panel{margin:0 var(--pad) 0 0}
+.rd-pt.is-static .rd-pt__cv{position:relative;height:260px;border-radius:4px}
+.rd-pt.is-static .rd-bags{position:relative;visibility:visible;display:flex;justify-content:center;gap:4%;margin-top:36px}
+.rd-pt.is-static .rd-bagw{position:relative;width:28%}
+.rd-pt.is-static .rd-bag svg{height:auto}
+.rd-pt.is-static .rd-bag__lab{opacity:1}
+.rd.is-reduced .rd-cardw{perspective:none}
+.rd.is-reduced .rd-card{aspect-ratio:455/396;opacity:1;cursor:default;transform:none;border-radius:0}
+.rd.is-reduced .rd-card__in{transform:none}
+.rd.is-reduced .rd-card__f{inset:auto;left:0;top:0;width:80%;height:auto;aspect-ratio:364/230;backface-visibility:visible;-webkit-backface-visibility:visible}
+.rd.is-reduced .rd-card__f--b{transform:none;left:20%;top:41.8%}
+.rd.is-reduced .rd-card:focus-visible{outline:none}
+.rd.is-reduced .rd-env{display:none}
+.rd.is-reduced .rd-envs{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:end;width:min(900px,100%)}
+.rd-envs__it{margin:0}
+.rd-envs__env{display:block;position:relative;box-shadow:0 22px 40px -24px rgba(0,0,0,.25)}
+.rd-envs__env img{display:block;width:100%;height:auto}
+.rd-envs__closed{position:absolute;left:0;top:0}
+.rd-envs__env--open{box-shadow:none}
+.rd-envs__it figcaption{margin-top:14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--m-soft)}
+
+/* ---- tablet verticale: testo sopra, stage sotto ---- */
+@media (max-width:1024px){
+  .rd-o__stick,.rd-pt__stick{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:stretch;gap:0}
+  .rd-head{padding:40px var(--pad) 0}
+  .rd-head .mod-lede{font-size:28px;max-width:26ch}
+  .rd-head .cs-h{margin-bottom:18px}
+  .rd-steps{margin-top:16px}
+  .rd-steps li:not(.is-on){display:none}
+  .rd-o__box{inset:16px var(--pad) 56px}
+  .rd-pt__sub{margin-top:12px}
+  .rd-legend{margin-top:16px}
+  .rd-pt__panel{margin:16px var(--pad) 56px}
+  .rd-co__a,.rd-co__b{grid-template-columns:minmax(0,1fr)}
+  .rd-co__head{position:static}
+  .rd-cards{--cw:62%;gap:48px;padding:44px var(--pad) 0}
+  .rd-cardw{margin-left:calc(var(--i) * 80px)}
+  .rd-co__b{gap:28px}
+  .rd-envw{padding:0 var(--pad)}
+  .rd-env{width:min(680px,100%)}
+  .rd-o.is-static .rd-o__fig,.rd-pt.is-static .rd-pt__panel{padding:0;margin:36px var(--pad) 0}
+}
+/* ---- telefono ---- */
+@media (max-width:560px){
+  .rd-head{padding:24px 20px 0}
+  .rd-head .mod-lede{font-size:20px}
+  .rd-head .cs-h{margin-bottom:12px}
+  .rd-steps{margin-top:12px;font-size:11px}
+  .rd-pt__sub{display:none}
+  .rd-legend{gap:6px;margin-top:14px;font-size:10px}
+  .rd-legend li{padding:5px 10px 5px 6px;gap:6px}
+  .rd-legend i{width:12px;height:12px;box-shadow:inset 0 0 0 3px var(--bg),0 0 0 1px rgba(14,14,14,.22)}
+  .rd .mod-hint,.rd .mod-meter{font-size:10px;bottom:18px}
+  .rd-o__box{inset:12px 20px 48px}
+  .rd-pt__panel{margin:12px 20px 48px}
+  .rd-bag__lab{font-size:9px;letter-spacing:.06em;margin-top:8px}
+  .rd-cards{--cw:100%;gap:28px;padding-top:36px}
+  .rd-cardw{margin-left:0}
+  .rd-pt.is-static .rd-bags{gap:3.5%}
+  .rd-pt.is-static .rd-bagw{width:31%}
+  .rd.is-reduced .rd-envs{grid-template-columns:minmax(0,1fr)}
+}
+/* ---- telefono in orizzontale: torna a due colonne, testo compatto ---- */
+@media (max-height:500px) and (orientation:landscape){
+  .rd-o__stick,.rd-pt__stick{grid-template-columns:minmax(220px,.9fr) minmax(0,1.6fr);grid-template-rows:none;align-items:center;gap:16px}
+  .rd-head{padding:0 0 0 var(--pad)}
+  .rd-head .mod-lede{font-size:18px}
+  .rd-head .cs-h{margin-bottom:10px}
+  .rd-steps,.rd-pt__sub{display:none}
+  .rd-legend{margin-top:10px;gap:6px;font-size:10px}
+  .rd-legend li{padding:4px 10px 4px 6px}
+  .rd-pt .mod-hint{display:none}
+  .rd-o__box{inset:16px var(--pad) 40px 0}
+  .rd-pt__panel{margin:12px var(--pad) 40px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  .rd-bag,.rd-card__in,.rd-env__flap{transition:none!important}
+}

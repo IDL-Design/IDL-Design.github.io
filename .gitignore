@@ -1,0 +1,9 @@
+# File di lavoro: restano sul computer, non vanno online
+LEGGIMI_SITO.md
+netlify.toml
+assets/cv/METTI_QUI_IL_CV.txt
+
+# File di sistema
+Thumbs.db
+desktop.ini
+.DS_Store

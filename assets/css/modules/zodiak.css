@@ -1,0 +1,136 @@
+/* =========================================================================
+   Modulo ZODIAK — stile (caricato solo quando si apre il caso Zodiak)
+   I quattro toni sono quelli misurati sulle tavole: #340D40 notte, #562365 pannelli,
+   #9978A0 tessere, #F0EFF4 testi e selezione.
+   ========================================================================= */
+.zk{--zk-night:#340D40;--zk-panel:#562365;--zk-mauve:#9978A0;--zk-light:#F0EFF4;--m-bg:#340D40;--m-ink:#F0EFF4;--m-accent:#F0EFF4;--m-soft:rgba(240,239,244,.66);--m-line:rgba(240,239,244,.22);background:var(--zk-night);color:var(--zk-light)}
+.zk .cs-h{color:var(--zk-light)}
+.zk .cs-h::after{background:rgba(240,239,244,.22)}
+/* cielo persistente (le stelle del suo splash) */
+.zk-sky{position:sticky;top:0;height:calc(100svh - 58px);margin-bottom:calc(58px - 100svh);z-index:0;pointer-events:none}
+.zk-sky canvas{display:block;width:100%;height:100%}
+.zk-ch{z-index:1}
+/* stage: testa a sinistra e area A a destra (desktop), testa sopra (tablet verticale, telefono) */
+.zk-stick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:minmax(0,1fr);grid-template-areas:"head stage";column-gap:clamp(16px,3vw,48px);align-items:center}
+.zk-head{grid-area:head;z-index:3;align-self:center}
+.zk-stage{grid-area:stage;align-self:stretch;margin-right:var(--pad);min-height:0;pointer-events:none}
+.zk--tablet .zk-stick,.zk--mobile .zk-stick{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"head" "stage";align-items:start}
+.zk--tablet .zk-head,.zk--mobile .zk-head{align-self:start;padding-top:clamp(16px,2.6vh,32px)}
+.zk--tablet .zk-stage,.zk--mobile .zk-stage{margin:0 var(--pad)}
+.zk--tablet .mod-lede{font-size:26px;max-width:30ch}
+.zk--mobile .mod-lede{font-size:19px;line-height:1.24}
+.zk--mobile .zk-head .cs-h{font-size:11px}
+.zk--tablet .zk-steps,.zk--mobile .zk-steps{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:10px}
+.zk--tablet .zk-steps li,.zk--mobile .zk-steps li{gap:6px}
+.zk--tablet .zk-steps li::before,.zk--mobile .zk-steps li::before{width:10px}
+.zk--tablet .zk-steps li.is-on::before,.zk--mobile .zk-steps li.is-on::before{width:22px}
+.zk--mobile .zk-quote{font-size:12px;line-height:1.45;margin-top:10px}
+.zk--tablet .zk-quote{font-size:14px;margin-top:12px;max-width:60ch}
+.zk-hint,.zk-meter{white-space:nowrap}
+.zk--mobile .zk-hint{right:var(--pad);white-space:normal;font-size:10px;letter-spacing:.1em}
+.zk--mobile .zk-c3 .zk-hint{font-size:9.5px;letter-spacing:.03em;line-height:1.5}
+
+/* ---- 01 quattro toni di notte ---- */
+.zk-field{position:absolute;inset:0;z-index:0;background:#0B0B0C;overflow:hidden}
+.zk-mb{position:absolute;inset:0}
+.zk-mb__img{position:absolute;left:0;top:0;max-width:none;display:block;transform-origin:0 0}
+.zk-sq{position:absolute;display:block;transform-origin:0 0}
+.zk-head--ink{z-index:4;pointer-events:none;color:var(--zk-night);clip-path:inset(0 0 100% 0)}
+.zk-head--ink .cs-h,.zk-head--ink .mod-lede,.zk-head--ink .mod-sub,.zk-head--ink .mod-steps li,.zk-head--ink .mod-steps li.is-on{color:var(--zk-night)}
+.zk-head--ink .cs-h::after{background:rgba(52,13,64,.3)}
+.zk-head--ink .zk-legend i{border-color:rgba(52,13,64,.55)}
+.zk-logo{position:absolute;left:0;top:0;z-index:2;fill:var(--zk-light);fill-rule:evenodd;overflow:visible;opacity:0}
+.zk-logo__planet{transform-box:fill-box;transform-origin:50% 50%}
+.zk-legend{list-style:none;margin:clamp(16px,3vh,26px) 0 0;padding:0;display:grid;gap:8px;opacity:0}
+.zk-legend li{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.45;transition:opacity .3s}
+.zk-legend li.is-lit{opacity:1}
+.zk-legend i{width:14px;height:14px;flex:none;border:1px solid rgba(240,239,244,.45)}
+.zk--tablet .zk-legend,.zk--mobile .zk-legend{position:absolute;z-index:2;margin:0;grid-template-columns:repeat(2,max-content);justify-content:center;gap:8px 18px}
+.zk--mobile .zk-legend li{font-size:9px;letter-spacing:.05em;gap:7px}
+.zk--mobile .zk-legend i{width:11px;height:11px}
+.zk-tone{position:absolute;left:0;top:0;z-index:2;margin:0;text-align:center;font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:0}
+
+/* ---- 02 dodici segni ---- */
+.zk-wheel{position:absolute;left:0;top:0;z-index:1}
+.zk-wheel__rot,.zk-wheel__lit{position:absolute;inset:0}
+.zk-wheel__sky,.zk-wheel__lit img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;display:block}
+.zk-wheel__sky{opacity:.55}
+.zk-wheel__lit img{filter:brightness(1.25)}
+.zk-wheel__vec{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.zk-wheel__geo{fill:none;stroke:var(--zk-light);stroke-opacity:.85}
+.zk-wheel__geo line{stroke-width:.8}
+.zk-wheel__sun{fill:#fff}
+.zk-wheel__gls{fill:none;stroke:var(--zk-light);stroke-linecap:round;stroke-linejoin:round}
+.zk-wheel__pt{fill:var(--zk-light);opacity:0}
+.zk-pointer{position:absolute;left:0;top:0;z-index:2;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:10px solid var(--zk-light)}
+.zk-heading{position:absolute;left:0;top:0;z-index:2;fill:var(--zk-light);fill-rule:evenodd;opacity:0}
+.zk-grid{position:absolute;inset:0;z-index:2;pointer-events:none}
+.zk-tile{position:absolute;left:0;top:0;padding:0;margin:0;border:0;background:none;border-radius:16%;transform-origin:50% 50%;opacity:0;pointer-events:none;-webkit-tap-highlight-color:transparent;color:inherit}
+.zk-tile svg{display:block;width:100%;height:100%;fill-rule:evenodd}
+.zk-tile__bg{fill:var(--zk-mauve)}
+.zk-tile__g{fill:#000}
+.zk-tile__l{fill:var(--zk-night)}
+.zk-c2.is-live .zk-tile{pointer-events:auto;cursor:pointer}
+.zk-c2.is-live .zk-tile__bg{transition:fill .25s}
+.zk-c2.is-live .zk-tile.is-sel .zk-tile__bg{fill:var(--zk-light)}
+.zk-tile:focus-visible{outline:2px solid var(--zk-light);outline-offset:3px}
+.zk-sub2{opacity:0;transition:opacity .3s}
+.zk-ro2{margin:clamp(18px,4vh,34px) 0 0;display:grid;gap:4px}
+.zk-ro2__i{font-size:11px;letter-spacing:.14em;color:var(--m-soft)}
+.zk-ro2__n{font-family:var(--font-display);font-weight:700;font-size:clamp(34px,3.1vw,44px);line-height:1.05;letter-spacing:-.02em;color:var(--zk-light)}
+.zk--tablet .zk-ro2,.zk--mobile .zk-ro2{position:absolute;left:0;top:0;z-index:3;margin:0;display:flex;justify-content:center;align-items:baseline;gap:10px}
+.zk--tablet .zk-ro2__n,.zk--mobile .zk-ro2__n{font-family:var(--font-mono);font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.zk--tablet .zk-sub2,.zk--mobile .zk-sub2{position:absolute;left:var(--pad);right:var(--pad);bottom:12px;margin:0;font-size:12px;line-height:1.4;text-align:center;z-index:4}
+
+/* ---- 03 nelle mani ---- */
+.zk-device,.zk-phone--twin{position:absolute;left:0;top:0;z-index:2;box-sizing:border-box;background:#141416;box-shadow:0 40px 80px -30px rgba(0,0,0,.6),0 0 0 1px rgba(240,239,244,.07);transform-origin:50% 60%;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.zk-device{cursor:pointer}
+.zk-device:focus-visible{outline:2px solid var(--zk-light);outline-offset:4px}
+.zk-phone--twin{display:none}
+.zk-scr{position:relative;overflow:hidden;background:var(--zk-night);isolation:isolate}
+.zk-scr__in{position:absolute;left:0;top:0;width:329px;height:703px;transform-origin:0 0}
+.zk-L{position:absolute;left:0;top:0;width:329px;height:703px;overflow:hidden;visibility:hidden}
+.zk-L img{position:absolute;left:0;top:0;width:329px;height:703px;max-width:none;display:block}
+.zk-L__scroll{position:absolute;left:0;top:0;width:329px}
+.zk-L--on{visibility:visible}
+.zk-ftile{position:absolute;left:116px;top:588px;width:96px;height:96px;border-radius:15.5px;background:var(--zk-light)}
+.zk-fglyph{position:absolute;transform-origin:0 0;fill:#000;fill-rule:evenodd;overflow:visible}
+.zk-btn{transform-origin:50% 50%;opacity:0}
+.zk-L--browse img{opacity:0;transition:opacity .25s}
+.zk-L--browse img.is-on{opacity:1}
+.zk-notch{position:absolute;left:102.5px;top:0;width:124px;height:16px;background:#141416;border-radius:0 0 10px 10px;z-index:5}
+.zk-ro3{margin-top:clamp(16px,3vh,28px);border-top:1px solid rgba(240,239,244,.18);padding-top:12px;display:grid;max-width:340px}
+.zk-ro3__a,.zk-ro3__b{grid-area:1/1}
+.zk-ro3__b{opacity:0}
+.zk-ro3__cap{margin:0 0 4px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--m-soft)}
+.zk-ro3 dl{margin:0}
+.zk-ro3__row{display:flex;justify-content:space-between;align-items:baseline;padding:2px 0}
+.zk-ro3__row dt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--m-soft)}
+.zk-ro3__row dd{margin:0;font-family:var(--font-display);font-weight:600;font-size:clamp(18px,1.6vw,22px);color:var(--zk-light);font-variant-numeric:tabular-nums}
+.zk-ro3__big{margin:0 0 4px;font-family:var(--font-display);font-weight:700;font-size:clamp(46px,4.4vw,64px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.zk-ro3.is-all{gap:14px}
+.zk-ro3.is-all .zk-ro3__a,.zk-ro3.is-all .zk-ro3__b{grid-area:auto}
+.zk--tablet .zk-ro3{position:absolute;left:0;top:0;z-index:3;margin:0}
+.zk--mobile .zk-ro3{display:none}
+.zk-ro3m{display:none}
+.zk--mobile .zk-ro3m{position:absolute;left:0;top:0;z-index:3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.zk-ro3m span{display:grid;justify-items:center;gap:2px}
+.zk-ro3m i{font-style:normal;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--m-soft)}
+.zk-ro3m b{font-family:var(--font-display);font-weight:600;font-size:15px;color:var(--zk-light);font-variant-numeric:tabular-nums}
+/* versione inglese: traduzioni accanto ai testi stampati nelle sue schermate */
+.zk-tr{display:block;margin-top:6px;opacity:.82}
+.zk-gl{text-transform:none;letter-spacing:.04em;opacity:.78}
+.zk-gl::before{content:" · "}
+.zk-ro3m .zk-gl{display:block;font-size:9px;letter-spacing:.03em}
+.zk-ro3m .zk-gl::before{content:none}
+.zk-ro2__e{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--m-soft)}
+.zk--mobile .zk-legend:lang(en){column-gap:12px}
+.zk--tablet .zk-ro2__e::before,.zk--mobile .zk-ro2__e::before{content:"· "}
+.zk-note{position:relative;z-index:1;margin:0;padding:30px var(--pad) clamp(50px,7vw,90px)}
+
+/* versione statica (animazioni ridotte) */
+.zk--static:not(.zk--mobile) .zk-phone--twin{display:block}
+.zk--static .zk-device{transform:none}
+@media (prefers-reduced-motion:reduce){
+  .zk *{transition:none!important}
+}
